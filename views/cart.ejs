@@ -1,0 +1,23 @@
+<%- include('partials/header', { user }) %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-4">Your Cart</h2>
+        <% if (!cart || cart.length === 0) { %>
+          <div class="alert alert-info">Your cart is empty. Add products from the home page.</div>
+        <% } else { %>
+          <ul class="list-group mb-4">
+            <% cart.forEach(item => { %>
+              <li class="list-group-item">Product ID: <%= item %></li>
+            <% }) %>
+          </ul>
+          <a href="/checkout" class="btn btn-success">Proceed to Checkout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

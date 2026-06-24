@@ -1,0 +1,35 @@
+{
+  "name": "food-bazaar",
+  "version": "1.0.0",
+  "description": "Simple ecommerce website with login/logout using Node.js, Express, MongoDB, and SQL fallback.",
+  "homepage": "https://github.com/MSanaullah7549/food-bazaar#readme",
+  "bugs": {
+    "url": "https://github.com/MSanaullah7549/food-bazaar/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MSanaullah7549/food-bazaar.git"
+  },
+  "license": "MIT",
+  "author": "Md Sanaullah",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-mongodb-session": "^3.1.1",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.10",
+    "express": "^4.18.3",
+    "express-session": "^1.17.4",
+    "mongodb": "^6.14.0",
+    "mysql2": "^4.4.1",
+    "sequelize": "^7.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
