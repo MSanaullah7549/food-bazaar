@@ -26,8 +26,9 @@
     "express": "^4.18.3",
     "express-session": "^1.17.4",
     "mongodb": "^6.14.0",
-    "mysql2": "^4.4.1",
-    "sequelize": "^7.6.0"
+    "mysql2": "^3.22.5",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "nodemon": "^3.0.3"

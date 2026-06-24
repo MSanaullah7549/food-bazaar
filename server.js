@@ -3,19 +3,30 @@ const path = require('path');
 const session = require('express-session');
 const MongoDBStore = require('connect-mongodb-session')(session);
 const bcrypt = require('bcrypt');
-const { MongoClient } = require('mongodb');
 const { Sequelize, DataTypes } = require('sequelize');
 require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/foodbazaar';
-const SQL_DSN = process.env.SQL_DSN || 'mysql://root:password@127.0.0.1:3306/foodbazaar';
+const defaultSqlFile = path.resolve(__dirname, 'db', 'foodbazaar.sqlite');
+const SQL_DSN = process.env.SQL_DSN || `sqlite:${defaultSqlFile}`;
 
-const store = new MongoDBStore({
-  uri: MONGO_URI,
-  collection: 'sessions',
-});
+let sessionStore;
+let usingMongoStore = true;
+try {
+  sessionStore = new MongoDBStore({
+    uri: MONGO_URI,
+    collection: 'sessions',
+  });
+  sessionStore.on('error', (error) => {
+    console.error('MongoDB session store error:', error);
+  });
+} catch (error) {
+  console.warn('Could not initialize MongoDB session store. Falling back to in-memory store.');
+  usingMongoStore = false;
+  sessionStore = new session.MemoryStore();
+}
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -27,14 +38,13 @@ app.use(
     secret: process.env.SESSION_SECRET || 'secret123',
     resave: false,
     saveUninitialized: false,
-    store,
+    store: sessionStore,
     cookie: {
       maxAge: 1000 * 60 * 60 * 2,
     },
   })
 );
 
-const mongoClient = new MongoClient(MONGO_URI, { useUnifiedTopology: true });
 const sequelize = new Sequelize(SQL_DSN, { logging: false });
 
 const User = sequelize.define('User', {
@@ -152,7 +162,6 @@ app.get('/checkout', requireAuth, (req, res) => {
 
 async function initialize() {
   try {
-    await mongoClient.connect();
     await sequelize.sync({ alter: true });
 
     const count = await Product.count();
